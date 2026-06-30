@@ -24,8 +24,10 @@ int main(int /*unused*/, char** /*unused*/) {
     auto t2 = createAndStartThread(1, "dummyFunction2", dummyFunction, 15, 51, true);
 
     std::cout << "main waiting for threads to be done." << '\n';
-    t1->join();
-    t2->join();
+    if (t1)
+        t1->join();
+    if (t2)
+        t2->join();
     std::cout << "main exiting." << '\n';
 
     return 0;
